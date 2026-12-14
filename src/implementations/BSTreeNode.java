@@ -25,5 +25,34 @@ import java.io.Serializable;
  */
 public class BSTreeNode implements Serializable
 {
+	
+	private String element;
+	private BSTreeNode left, right;
+	
+	public BSTreeNode(String elem, BSTreeNode left, BSTreeNode right){
+		this.element = elem;
+		this.left = left;
+		this.right = right;
+	}
+
+	public String getElement() {
+		return this.element;
+	}
+	
+	public BSTreeNode getLeft() {
+		return this.left;
+	}
+
+	public BSTreeNode getRight() {
+		return this.right;
+	}
+	
+	public void setLeft(BSTreeNode newLeft) {
+		this.left = newLeft;
+	}
+
+	public void setRight(BSTreeNode newRight) {
+		this.right = newRight;
+	}
    
 }
