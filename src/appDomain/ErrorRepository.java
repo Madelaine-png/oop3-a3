@@ -173,6 +173,15 @@ public class ErrorRepository implements Serializable
 			list = new ArrayList<ErrorLocation>();
 			locations.put( code, list );
 		}
+		// skip it if this exact file and line was already recorded
+		// (happens when the same log file is processed again)
+		for ( ErrorLocation existing : list )
+		{
+			if ( existing.getFileName().equals( fileName ) && existing.getLineNumber() == lineNumber )
+			{
+				return;
+			}
+		}
 		list.add( new ErrorLocation( fileName, lineNumber ) );
 	}
 
