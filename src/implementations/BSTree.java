@@ -30,6 +30,7 @@ import utilities.*;
  */
 public class BSTree implements BSTreeADT, Serializable
 {
+	private static final long serialVersionUID = 1L;
 	
 	private BSTreeNode root;
 	private int size = 0;
